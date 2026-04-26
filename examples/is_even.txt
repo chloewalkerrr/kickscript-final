@@ -1,0 +1,9 @@
+SCOREBOARD Enter a number:
+RECIEVE number
+TACKLE number result
+KICKOFF result
+SCOREBOARD even
+HALFTIME
+SCOREBOARD odd
+WHISTLE
+FULLTIME

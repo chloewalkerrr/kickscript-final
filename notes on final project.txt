@@ -1,0 +1,5 @@
+Final project for programming languages:
+- I wanted to do a language about sports, decided on soccer as that is easy for me
+- AI helped me come up with the name of KickScript
+- AI was used to help come up with the names and stuff, I came up with most but brainstormed with AI to see if it made logical sense with the names i chose. e.g. went back and forth figuring out if/else kinda stuff and what names work best
+- not too great at writing in python, so used AI to help understand prof griffins code then wrote it myself as best as possible with different names to understand it better (for the skeleton of the code)

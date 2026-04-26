@@ -1,0 +1,8 @@
+SCOREBOARD Enter text to repeat:
+RECIEVE text
+SCOREBOARD Enter number of times:
+RECIEVE times
+DRILL times
+SCOREBOARD text
+WHISTLE
+FULLTIME

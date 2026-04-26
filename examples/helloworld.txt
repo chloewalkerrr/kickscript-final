@@ -1,0 +1,2 @@
+SCOREBOARD hello world
+FULLTIME

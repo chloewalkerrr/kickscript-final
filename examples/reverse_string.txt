@@ -1,0 +1,5 @@
+SCOREBOARD Enter text:
+RECIEVE word
+BACKHEEL word reversed
+SCOREBOARD reversed
+FULLTIME

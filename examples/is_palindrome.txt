@@ -1,0 +1,9 @@
+SCOREBOARD Enter text:
+RECIEVE word
+BICYCLEKICK word result
+KICKOFF result
+SCOREBOARD palindrome
+HALFTIME
+SCOREBOARD not palindrome
+WHISTLE
+FULLTIME

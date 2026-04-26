@@ -1,0 +1,47 @@
+CMSC 4513 - Programming Languages
+Final - Interpreted Language
+100 pts
+
+
+This assignment provides hands-on experience in designing and implementing a programming language.
+
+Identify and define the key features your interpreted language will support (e.g., variables, control structures, functions, data types).
+Develop the interpreter for your custom language.
+This language must have at least 8 keywords/operators.
+Add features for your language to run all 7 of the programs below. Then write these programs:
+helloworld.txt
+cat.txt
+multiply.txt
+Multiplies two single-digit numbers and prints the result. Takes user input.
+repeater.txt
+Repeats a specific character a certain number of times. Takes user input.
+reverse_string.txt
+Takes user input.
+is_palindrome.txt
+Takes user input.
+is_even.txt
+Takes user input of an integer.
+Add your code to GitHub similar to this example.
+Provide documentation in README.md with enough detail that your classmates will be able to write a program in the language.
+Submit your GitHub link and if your repository is private, share it with dgriff24.
+Live demo the code to Prof. Griffin and be able to answer some questions about it.
+Extra Credit
+Create a transpiler for your language that converts your language to C.
+Options for transpiler include:
+Lex + Yacc
+Flex + Bison
+ANTLR
+Add your code to your GitHub repo above.
+Provide documentation in README.md with enough detail that your classmates will be able to transpile your example programs.
+Live demo the code to Prof. Griffin and be able to answer some questions about it.
+This is worth 2 points to your overall grade.
+
+Extra Credit II
+Convert your transpiler into a fully-compiled language using LLVM.
+Add your code to your GitHub repo above.
+Provide documentation in README.md with enough detail that your classmates will be able to compile your example programs.
+Live demo the code to Prof. Griffin and be able to answer some questions about it.
+This is worth 3 points to your overall grade.
+
+
+*Extra Credit will not be accepted after the due date.

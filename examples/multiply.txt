@@ -1,0 +1,7 @@
+SCOREBOARD Enter first number:
+RECIEVE first
+SCOREBOARD Enter second number:
+RECIEVE second
+SHOOT first second result
+SCOREBOARD result
+FULLTIME
