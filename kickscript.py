@@ -1,6 +1,6 @@
 import sys
 
-#lines = []
+programLines = []
 
 try:
     programFile = sys.argv[1]
@@ -8,7 +8,8 @@ try:
     programLines = file.read().split("\n")
     file.close()
 except Exception as e:
-    print(f"Error while opening file: \n{e}")
+    print("Error while opening file:")
+    print(e)
     sys.exit(0)
 
 variables = {}
@@ -29,8 +30,10 @@ while currentLine >= 0 and currentLine < len(programLines):
     command = parts[0]
 
     if command == "COMMENTARY":
+        # just a comment
         pass
     elif command == "SCOREBOARD":
+        #print a 
         pieces = []
         for token in parts[1:]:
             if token in variables:
@@ -74,13 +77,15 @@ while currentLine >= 0 and currentLine < len(programLines):
         if len(parts) < 2:
             showError("KICKOFF command requires a condition")
         conditionVar = parts[1]
+
+        # Treat 0, "0", and "" as false; everything else as true
         value = variables.get(conditionVar, 0)
-        isTrue = False
-        if isinstance(value, int):
-            isTrue = (value != 0)
-        else:
-            isTrue = (str(value) != "" and str(value) != "0")
+        text = str(value).strip()
+        isTrue = (text != "" and text != "0")
+
         if not isTrue:
+            # Condition is false: skip the THEN block.
+            # Stop at HALFTIME (else) if it exists, otherwise at WHISTLE.
             searchLine = currentLine + 1
             while searchLine < len(programLines):
                 searchText = programLines[searchLine].strip()
@@ -89,9 +94,12 @@ while currentLine >= 0 and currentLine < len(programLines):
                     continue
                 searchParts = searchText.split(" ")
                 searchCommand = searchParts[0]
-                if searchCommand == "WHISTLE" or searchCommand == "HALFTIME":
+                if searchCommand == "HALFTIME" or searchCommand == "WHISTLE":
                     break
                 searchLine += 1
+
+            # Jump directly to HALFTIME or WHISTLE;
+            # the main loop will execute that line next.
             currentLine = searchLine
             continue
     elif command == "HALFTIME":
