@@ -2,7 +2,7 @@
 
 **Note:** AI helped me write this README and helped me explain some parts of the project more clearly.
 
-KickScript is a small soccer-themed interpreted programming language I made for my Programming Languages final project.[file:338][file:339]  
+KickScript is a small soccer-themed interpreted programming language I made for my Programming Languages final project.
 It supports basic programming features like variables, input/output, if/else, loops, string reversing, palindrome checking, even-number checking, and file reading.
 
 ## How to run it
@@ -30,8 +30,8 @@ If the program uses `RECIEVE`, it will wait for input in the terminal.
 
 ## What KickScript does
 
-KickScript is an interpreted language, which means the Python program reads a KickScript file line by line and executes each command directly.[web:467]  
-It uses simple tokenizing by splitting each line into parts, then checking the first word to decide what command to run, which is a basic version of lexing and parsing concepts from class.[web:464][web:466]
+KickScript is an interpreted language, which means the Python program reads a KickScript file line by line and executes each command directly.
+It uses simple tokenizing by splitting each line into parts, then checking the first word to decide what command to run, which is a basic version of lexing and parsing concepts from class.
 
 Variables are stored in a Python dictionary called `variables`, and the interpreter keeps track of which line it is currently on using `currentLine`.  
 That lets the language support normal commands, conditionals, and loops.
@@ -57,7 +57,7 @@ That lets the language support normal commands, conditionals, and loops.
 
 ## Example programs
 
-These are the required sample programs for the project.[file:338]
+These are the required sample programs for the project.
 
 ### helloworld.txt
 
@@ -156,13 +156,13 @@ Repeats the input text a certain number of times.
 
 This project used several ideas from Programming Languages:
 
-- **Interpreter**: the program reads and executes lines directly instead of compiling them first.[web:467]
-- **Lexing/tokenizing**: each line is split into parts using spaces.[web:466]
-- **Parsing**: the interpreter checks the first token to figure out the command and what structure it belongs to.[web:464]
+- **Interpreter**: the program reads and executes lines directly instead of compiling them first.
+- **Lexing/tokenizing**: each line is split into parts using spaces.
+- **Parsing**: the interpreter checks the first token to figure out the command and what structure it belongs to.
 - **Environment/state**: variables are stored in a dictionary.
 - **Control flow**: `KICKOFF`, `HALFTIME`, `DRILL`, and `WHISTLE` control branching and looping.
 - **Dynamic typing**: values are converted to `int` or `str` when needed.
 
 ## Final note
 
-KickScript is meant to be a small and simple language, but it was a good way to practice the main ideas behind programming language design and interpreters while making something more fun with a soccer theme.[file:338][file:339]
+KickScript is meant to be a small and simple language, but it was a good way to practice the main ideas behind programming language design and interpreters while making something more fun with a soccer theme.
