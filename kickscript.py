@@ -18,7 +18,7 @@ loopStartState = None
 loopCounterVar = None
 
 def showError(message):
-    print("\n" + message + f" at line {currentLine}")
+    print(f"\n{message} at line {currentLine}")
     sys.exit(0)
 
 while currentLine >= 0 and currentLine < len(programLines):
@@ -33,7 +33,7 @@ while currentLine >= 0 and currentLine < len(programLines):
         # just a comment
         pass
     elif command == "SCOREBOARD":
-        #print a 
+        #print a message with variable substitution for any tokens that match variable names
         pieces = []
         for token in parts[1:]:
             if token in variables:
@@ -52,7 +52,7 @@ while currentLine >= 0 and currentLine < len(programLines):
         userInput = input("")
         variables[varName] = userInput
     elif command == "PASS":
-        #assign/store a variable
+        # assign/store a variable
         if len(parts) < 3:
             showError("PASS command requires a variable name and a value")
         varName = parts[1]
@@ -62,8 +62,8 @@ while currentLine >= 0 and currentLine < len(programLines):
         #multiply two numbers
         if len(parts) < 4:
             showError("SHOOT command requires a variable name and two values")
-        leftText = variables.get(parts[1], parts[1])
-        rightText = variables.get(parts[2], parts[2])
+        leftText = variables.get(parts[1])
+        rightText = variables.get(parts[2])
         resultVar = parts[3]
         try:
             leftNum = int(leftText)
@@ -77,15 +77,10 @@ while currentLine >= 0 and currentLine < len(programLines):
         if len(parts) < 2:
             showError("KICKOFF command requires a condition")
         conditionVar = parts[1]
-
-        # Treat 0, "0", and "" as false; everything else as true
         value = variables.get(conditionVar, 0)
         text = str(value).strip()
         isTrue = (text != "" and text != "0")
-
         if not isTrue:
-            # Condition is false: skip the THEN block.
-            # Stop at HALFTIME (else) if it exists, otherwise at WHISTLE.
             searchLine = currentLine + 1
             while searchLine < len(programLines):
                 searchText = programLines[searchLine].strip()
@@ -97,9 +92,6 @@ while currentLine >= 0 and currentLine < len(programLines):
                 if searchCommand == "HALFTIME" or searchCommand == "WHISTLE":
                     break
                 searchLine += 1
-
-            # Jump directly to HALFTIME or WHISTLE;
-            # the main loop will execute that line next.
             currentLine = searchLine
             continue
     elif command == "HALFTIME":
@@ -205,7 +197,8 @@ while currentLine >= 0 and currentLine < len(programLines):
             contents = f.read()
             f.close()
         except Exception as e:
-            showError(f"REPLAY error opening file: {e}") # ai helped with this line lowkey too
+            showError("REPLAY error opening file:")
+            print(e)
         print(contents, end="") # ai suggested end="" to avoid adding extra newline after file contents
     else:
         showError(f"Unknown command: {command}")    
